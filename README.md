@@ -36,7 +36,7 @@ gerenciador-eventos-api/
 │   └── security.py          # Geração/verificação de hash bcrypt e tokens JWT
 ├── models/                  # Modelos relacionais SQLAlchemy
 ├── schemas/                 # Contratos de entrada/saída Pydantic
-├── tests/                   # Suíte de testes automatizados com Pytest (24 testes)
+├── tests/                   # Suíte de testes automatizados com Pytest (22 testes)
 ├── .env.example             # Modelo de variáveis de ambiente
 ├── .gitignore               # Arquivos ignorados no controle de versão
 ├── alembic.ini              # Configuração do Alembic

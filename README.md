@@ -1,34 +1,47 @@
 # API de Eventos Acadêmicos
 
-API RESTful desenvolvida com **FastAPI** e **SQLAlchemy** para gestão de eventos, inscrições e emissão de certificados.
+API RESTful desenvolvida com **FastAPI**, **SQLAlchemy** e **PostgreSQL** para gestão centralizada de eventos acadêmicos, inscrições e emissão de certificados digitais com autenticação JWT e controle de acesso baseado em perfis (RBAC).
 
-## Tecnologias
-- Python 3.10+
-- FastAPI
-- SQLAlchemy
-- Pydantic v2
-- Pytest & HTTPX
+- **Repositório GitHub:** `https://github.com/ItaloGabriel123/gerenciador-eventos-api`
+- **API em Produção (Swagger UI):** `https://gerenciador-eventos-api-bs2c.onrender.com/docs`
 
-## Funcionalidades
-1. **Categorias e Usuários**: Cadastro com validação de e-mail único e ocultação de senha na resposta.
-2. **Eventos**: Cadastro com limite de capacidade e vinculação a organizador e categoria.
-3. **Inscrições**: Impedimento de inscrições duplicadas para o mesmo evento.
-4. **Certificados**: Geração de código único de validação e bloqueio de emissão duplicada.
+---
 
-## Como Rodar a Aplicação
-```bash
-# Instalar dependências
-pip install -r requirements.txt
+## Tecnologias Utilizadas
 
-# Iniciar o servidor
-uvicorn app.main:app --reload
+- **Linguagem:** Python 3.10+
+- **Framework Web:** FastAPI & Uvicorn
+- **ORM e Migrações:** SQLAlchemy 2.0 & Alembic
+- **Banco de Dados:** PostgreSQL (produção) / SQLite (testes automatizados em memória)
+- **Validação de Dados:** Pydantic v2 & Pydantic Settings
+- **Segurança:** OAuth2 com JWT (`python-jose`) e hash de senhas com `bcrypt` (`passlib`)
+- **Testes Automatizados:** Pytest & HTTPX (`TestClient`)
+- **Interface Visual (Opcional):** Streamlit (`app_frontend.py`)
 
-Sempre que for rodar o projeto no seu computador (ambiente local), você precisará manter dois terminais abertos simultaneamente:
+---
 
-Terminal 1 (Backend - FastAPI):
-uvicorn app.main:app --reload
-(Sobe o servidor da API em http://localhost:8000)
+## Estrutura do Projeto
 
-Terminal 2 (Frontend - Streamlit):
-streamlit run app_frontend.py
-(Sobe a interface visual em http://localhost:8501)
+```text
+gerenciador-eventos-api/
+├── alembic/                 # Scripts de migração de banco de dados
+├── api/
+│   └── v1/
+│       ├── endpoints/       # Roteadores REST (auth, usuario, categoria, evento, inscricao, certificado)
+│       └── api.py           # Agregador de rotas da versão v1
+├── core/
+│   ├── configs.py           # Variáveis de ambiente e configurações Pydantic
+│   ├── database.py          # Engine SQLAlchemy e fábrica de sessões
+│   ├── deps.py              # Injeção de dependências, validação JWT e RBAC
+│   └── security.py          # Geração/verificação de hash bcrypt e tokens JWT
+├── models/                  # Modelos relacionais SQLAlchemy
+├── schemas/                 # Contratos de entrada/saída Pydantic
+├── tests/                   # Suíte de testes automatizados com Pytest (24 testes)
+├── .env.example             # Modelo de variáveis de ambiente
+├── .gitignore               # Arquivos ignorados no controle de versão
+├── alembic.ini              # Configuração do Alembic
+├── app_frontend.py          # Frontend auxiliar em Streamlit
+├── criar_tabelas.py         # Script utilitário de criação de tabelas
+├── main.py                  # Ponto de entrada da aplicação FastAPI e handlers globais
+├── README.md                # Documentação técnica do projeto
+└── requirements.txt         # Dependências Python

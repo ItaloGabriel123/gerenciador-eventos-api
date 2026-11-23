@@ -1,15 +1,19 @@
-from pydantic import BaseModel, ConfigDict
 from typing import Optional
+from pydantic import BaseModel, ConfigDict, Field
+
 
 class CategoriaBase(BaseModel):
-    nome: str
+    nome: str = Field(..., description="Nome único da categoria do evento.", examples=["Tecnologia"])
+
 
 class CategoriaCreate(CategoriaBase):
     pass
 
+
 class CategoriaUpdate(BaseModel):
-    nome: Optional[str] = None
+    nome: Optional[str] = Field(default=None, description="Novo nome da categoria.")
+
 
 class CategoriaResponse(CategoriaBase):
-    id: int
+    id: int = Field(..., description="Identificador único da categoria.")
     model_config = ConfigDict(from_attributes=True)

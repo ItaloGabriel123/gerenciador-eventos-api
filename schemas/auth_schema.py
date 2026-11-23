@@ -1,9 +1,11 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
+
 
 class TokenSchema(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
+    access_token: str = Field(..., description="Token JWT assinado para autenticação Bearer.")
+    token_type: str = Field(default="bearer", description="Tipo do esquema de autenticação.")
+
 
 class LoginSchema(BaseModel):
-    email: EmailStr
-    senha: str
+    email: EmailStr = Field(..., description="E-mail cadastrado do usuário.")
+    senha: str = Field(..., description="Senha em texto plano para validação.")
